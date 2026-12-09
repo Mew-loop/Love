@@ -3,191 +3,221 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>یه چیزی برای تو...</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just For You ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 body{
-  font-family:'Vazirmatn',sans-serif;
-  background:#080914;
-  color:#fff;
-  min-height:100vh;
-  overflow-x:hidden;
+ background:#080817;
+ color:white;
+ font-family:Vazirmatn,sans-serif;
+ min-height:100vh;
+ overflow:hidden;
 }
 
 canvas{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
 }
 
 .container{
-  position:relative;
-  z-index:2;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
 }
 
 .screen{
-  width:100%;
-  max-width:480px;
-  text-align:center;
-  animation:appear 1s ease;
+ width:100%;
+ max-width:440px;
+ text-align:center;
+ animation:fade .9s ease;
 }
 
 .hidden{display:none!important}
 
 h1{
-  font-size:clamp(25px,7vw,36px);
-  margin-bottom:18px;
-  line-height:1.8;
+ font-size:29px;
+ line-height:2;
+ font-weight:700;
 }
 
 p{
-  color:#c8c5d5;
-  line-height:2.4;
-  font-size:15px;
+ color:#c7c3d6;
+ line-height:2.5;
+ font-size:14px;
 }
 
-.glow{
-  color:#ff91bd;
-  text-shadow:0 0 25px #ff4d9d;
+.pink{
+ color:#ff91ba;
+ text-shadow:0 0 25px #ff4d9d;
 }
 
 button{
-  font-family:inherit;
-  border:1px solid #ff83b7;
-  background:linear-gradient(135deg,#ff4f91,#a943a9);
-  color:white;
-  padding:14px 28px;
-  border-radius:50px;
-  font-size:15px;
-  cursor:pointer;
-  margin-top:28px;
-  box-shadow:0 0 30px #ff4f9140;
-  transition:.3s;
+ border:none;
+ padding:13px 27px;
+ border-radius:40px;
+ color:white;
+ font:inherit;
+ background:linear-gradient(120deg,#ff4e91,#9b48bc);
+ cursor:pointer;
+ margin-top:25px;
+ box-shadow:0 0 25px #ff4e9145;
+ transition:.3s;
 }
 
 button:hover{
-  transform:translateY(-4px) scale(1.04);
-  box-shadow:0 0 35px #ff4f91a0;
+ transform:scale(1.06);
+ box-shadow:0 0 35px #ff4e91a0;
 }
 
 .envelope{
-  width:190px;
-  height:130px;
-  background:#e9a1bd;
-  margin:55px auto 20px;
-  position:relative;
-  border-radius:5px;
-  cursor:pointer;
-  box-shadow:0 0 65px #ff5b9c50;
-  transition:.5s;
+ width:210px;
+ height:140px;
+ margin:60px auto 25px;
+ position:relative;
+ background:#d879a0;
+ cursor:pointer;
+ border-radius:5px;
+ box-shadow:0 0 65px #ff75ac55;
+ transition:.5s;
 }
 
 .envelope:before{
-  content:"";
-  position:absolute;
-  top:0;left:0;
-  border-left:95px solid transparent;
-  border-right:95px solid transparent;
-  border-top:80px solid #ffccdc;
-  transform-origin:top;
-  transition:.7s;
-  z-index:3;
+ content:"";
+ position:absolute;
+ inset:0;
+ border-left:105px solid transparent;
+ border-right:105px solid transparent;
+ border-top:85px solid #ffc0d8;
+ transform-origin:top;
+ transition:transform .8s;
+ z-index:4;
 }
 
 .envelope:after{
-  content:"♥";
-  position:absolute;
-  top:48px;left:75px;
-  color:#b52f65;
-  font-size:35px;
-  z-index:4;
+ content:"♥";
+ position:absolute;
+ top:47px;
+ left:88px;
+ font-size:34px;
+ color:#a52d60;
+ z-index:5;
 }
 
 .envelope.open:before{
-  transform:rotateX(180deg);
+ transform:rotateX(180deg);
+}
+
+.seal{
+ position:absolute;
+ width:75%;
+ height:105px;
+ background:#fff0f5;
+ top:10px;
+ left:12.5%;
+ border-radius:5px;
+ transition:.7s;
+}
+
+.envelope.open .seal{
+ transform:translateY(-100px);
+ opacity:0;
 }
 
 .hint{
-  font-size:12px;
-  color:#a9a3bb;
-  margin-top:18px;
+ font-size:12px;
+ opacity:.7;
+ margin-top:15px;
 }
 
 .letter{
-  background:linear-gradient(145deg,#191526,#241a30);
-  border:1px solid #ffffff18;
-  border-radius:25px;
-  padding:30px 24px;
-  box-shadow:0 0 60px #ff4f9118;
-  text-align:right;
-  animation:letterIn 1s ease;
+ background:linear-gradient(145deg,#19172b,#25182f);
+ border:1px solid #ffffff20;
+ padding:30px 24px;
+ border-radius:22px;
+ box-shadow:0 0 60px #ff559b25;
+ text-align:right;
 }
 
 .letter h2{
-  color:#ff9ac1;
-  text-align:center;
-  margin-bottom:24px;
+ color:#ff9ac0;
+ text-align:center;
+ margin-bottom:22px;
+ font-size:20px;
 }
 
 #typed{
-  white-space:pre-line;
-  min-height:230px;
-  font-size:15px;
-  line-height:2.6;
-  color:#e7dfea;
+ font-size:14px;
+ line-height:2.8;
+ color:#eee5f0;
+ white-space:pre-line;
+ min-height:290px;
 }
 
 .cursor{
-  display:inline-block;
-  width:2px;
-  height:17px;
-  background:#ff8db9;
-  animation:blink .7s infinite;
+ display:inline-block;
+ width:2px;
+ height:16px;
+ background:#ff8db9;
+ animation:blink .7s infinite;
 }
 
-.final-heart{
-  font-size:65px;
-  animation:heartbeat 1.3s infinite;
-  margin:20px;
+.heart{
+ font-size:65px;
+ margin:20px;
+ animation:beat 1.2s infinite;
+ filter:drop-shadow(0 0 20px #ff4d9d);
 }
 
-.counter{
-  color:#ff9fc4;
-  font-size:12px;
-  margin-top:25px;
+.footer{
+ font-size:11px;
+ color:#a49bb5;
+ margin-top:25px;
 }
 
-@keyframes appear{
-  from{opacity:0;transform:translateY(25px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-@keyframes letterIn{
-  from{opacity:0;transform:translateY(40px) scale(.95)}
-  to{opacity:1;transform:translateY(0) scale(1)}
+@keyframes fade{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 @keyframes blink{
-  50%{opacity:0}
+ 50%{opacity:0}
 }
 
-@keyframes heartbeat{
-  50%{transform:scale(1.2)}
+@keyframes beat{
+ 50%{transform:scale(1.18)}
+}
+
+.float{
+ position:fixed;
+ bottom:-30px;
+ color:#ff8db9;
+ pointer-events:none;
+ animation:floatUp linear forwards;
+ z-index:1;
+}
+
+@keyframes floatUp{
+ to{
+ transform:translateY(-110vh) rotate(35deg);
+ opacity:0;
+ }
 }
 
 @media(max-width:400px){
-  .letter{padding:24px 18px}
+ h1{font-size:25px}
+ .letter{padding:23px 17px}
+ #typed{font-size:13px}
 }
 </style>
 </head>
@@ -197,151 +227,161 @@ button:hover{
 
 <div class="container">
 
-  <section class="screen" id="start">
-    <div style="font-size:45px;margin-bottom:20px">✦</div>
-    <h1>یه چیزی هست که<br><span class="glow">می‌خوام بهت بگم...</span></h1>
-    <p>نه توی چت، نه با یه پیام معمولی.<br>یه چیز کوچیک که فقط برای توئه.</p>
+<section class="screen" id="start">
+ <div style="font-size:40px;color:#ff91ba">✦</div>
+ <h1>یه چیزی دارم<br><span class="pink">برای تو...</span></h1>
+ <p>یه چیزی که دلم می‌خواست<br>یه جوری قشنگ بهت بگمش.</p>
 
-    <div class="envelope" id="envelope" onclick="openEnvelope()"></div>
-    <p class="hint">روی پاکت بزن :)</p>
-  </section>
+ <div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="seal"></div>
+ </div>
 
-  <section class="screen hidden" id="letterScreen">
-    <div class="letter">
-      <h2>برای تو، یه نفر خاص ❤️</h2>
-      <p id="typed"></p>
-      <span class="cursor" id="cursor"></span>
-    </div>
-    <button id="nextBtn" class="hidden" onclick="showSurprise()">
-      یه چیز دیگه هم هست...
-    </button>
-  </section>
+ <p class="hint">برای باز کردن نامه روی پاکت بزن ❤️</p>
+</section>
 
-  <section class="screen hidden" id="surprise">
-    <div class="final-heart">♥</div>
-    <h1>یه اعتراف کوچیک...</h1>
-    <p>
-      نمی‌دونم قراره چی بشه،
-      نمی‌خوامم چیزی رو الکی قشنگ جلوه بدم.
-      <br><br>
-      فقط می‌دونم آشنایی با تو
-      یکی از اتفاقاییه که واقعاً ازش خوشحالم.
-      <br><br>
-      همین. خواستم بدونی :)
-    </p>
-    <div class="counter">made with a little bit of courage ✦</div>
-    <button onclick="replay()">از اول ببین</button>
-  </section>
+<section class="screen hidden" id="letterScreen">
+ <div class="letter">
+  <h2>یه نامه فقط برای تو ❤️</h2>
+  <p id="typed"></p>
+  <span class="cursor" id="cursor"></span>
+ </div>
+ <button id="next" class="hidden" onclick="nextPage()">
+  هنوز یه چیز دیگه مونده...
+ </button>
+</section>
+
+<section class="screen hidden" id="finalScreen">
+ <div class="heart">♥</div>
+ <h1 class="pink">یه چیز رو یادت نره...</h1>
+ <p>
+  تو خیلی برام عزیزی.<br>
+  بیشتر از چیزی که فکرش رو بکنی.<br><br>
+  و اگه قرار باشه یه چیزی رو<br>
+  هزار بار بهت بگم، اون اینه که:<br><br>
+  <strong style="color:#ff9ac0;font-size:19px">
+  خیلی خیلی دوستت دارم.
+  </strong>
+ </p>
+ <div class="footer">just for you. always. ✦</div>
+ <button onclick="replay()">دوباره بخون ❤️</button>
+</section>
 
 </div>
 
 <script>
-const message = `راستش نمی‌دونم چطوری شروع کنم،
-چون نمی‌خوام یه مشت جمله کلیشه‌ای تحویلت بدم.
+const message = `راستش نمی‌دونم چطوری بگم که دقیقاً چقدر دوستت دارم.
 
-فقط می‌خوام یه چیزی رو بدونی...
+فقط می‌خوام بدونی که تو برای من خیلی مهمی. خیلی بیشتر از چیزی که شاید بتونم با حرف نشون بدم.
 
-یه سری آدما هستن که حضورشون
-حتی توی معمولی‌ترین روزا هم فرق ایجاد می‌کنه.
+بودنت، حرف زدنت، خندیدنت، حتی همین چیزای کوچیکی که شاید خودت اصلاً بهشون توجه نکنی، برای من قشنگن.
 
-و خب، تو برای من از همون آدمایی.
+دلم می‌خواد همیشه بدونی چقدر برام عزیزی. چقدر دوست دارم خوشحال باشی و چقدر بودنت برام ارزش داره.
 
-نمی‌خوام وانمود کنم همه‌چی رو می‌دونم
-یا از الان برای آینده داستان بسازم.
+تو برای من یه آدم معمولی نیستی. تو خودِ تویی و هیچ‌کس نمی‌تونه جای تو رو برام بگیره.
 
-فقط دوست دارم بیشتر بشناسمت،
-بیشتر باهات حرف بزنم،
-با هم بخندیم و لحظه‌های خوب بسازیم.
+شاید نتونم همیشه درست بیانش کنم، ولی واقعاً از ته دلم دوستت دارم.
 
-شاید نتونم همیشه بهترین جمله‌ها رو پیدا کنم،
-ولی این یکی رو مطمئنم:
-
-خوشحالم که تو رو شناختم. ❤️`;
+خیلی زیاد. ❤️`;
 
 let index=0;
-let typing;
+let timer;
 
-function openEnvelope(){
-  document.getElementById('envelope').classList.add('open');
+function openLetter(){
+ document.getElementById('envelope').classList.add('open');
 
-  setTimeout(()=>{
-    document.getElementById('start').classList.add('hidden');
-    document.getElementById('letterScreen').classList.remove('hidden');
-    typeText();
-  },650);
+ setTimeout(()=>{
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('letterScreen').classList.remove('hidden');
+  typeText();
+ },750);
 }
 
 function typeText(){
-  const target=document.getElementById('typed');
+ const target=document.getElementById('typed');
 
-  typing=setInterval(()=>{
-    target.textContent+=message[index];
-    index++;
+ timer=setInterval(()=>{
+  target.textContent+=message[index];
+  index++;
 
-    if(index>=message.length){
-      clearInterval(typing);
-      document.getElementById('cursor').style.display='none';
-      document.getElementById('nextBtn').classList.remove('hidden');
-    }
-  },48);
+  if(index>=message.length){
+   clearInterval(timer);
+   document.getElementById('cursor').style.display='none';
+   document.getElementById('next').classList.remove('hidden');
+  }
+ },45);
 }
 
-function showSurprise(){
-  document.getElementById('letterScreen').classList.add('hidden');
-  document.getElementById('surprise').classList.remove('hidden');
+function nextPage(){
+ document.getElementById('letterScreen').classList.add('hidden');
+ document.getElementById('finalScreen').classList.remove('hidden');
+
+ for(let i=0;i<20;i++){
+  setTimeout(createHeart,i*120);
+ }
 }
 
 function replay(){
-  clearInterval(typing);
-  index=0;
+ clearInterval(timer);
+ index=0;
 
-  document.getElementById('typed').textContent='';
-  document.getElementById('cursor').style.display='inline-block';
-  document.getElementById('nextBtn').classList.add('hidden');
+ document.getElementById('typed').textContent='';
+ document.getElementById('cursor').style.display='inline-block';
+ document.getElementById('next').classList.add('hidden');
 
-  document.getElementById('surprise').classList.add('hidden');
-  document.getElementById('letterScreen').classList.add('hidden');
-  document.getElementById('start').classList.remove('hidden');
-
-  document.getElementById('envelope').classList.remove('open');
+ document.getElementById('finalScreen').classList.add('hidden');
+ document.getElementById('letterScreen').classList.add('hidden');
+ document.getElementById('start').classList.remove('hidden');
+ document.getElementById('envelope').classList.remove('open');
 }
 
-// ستاره های متحرک
+// Floating hearts
+function createHeart(){
+ const h=document.createElement('div');
+ h.className='float';
+ h.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(12+Math.random()*22)+'px';
+ h.style.animationDuration=(4+Math.random()*5)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),9000);
+}
+setInterval(createHeart,850);
+
+// Stars
 const canvas=document.getElementById('stars');
 const ctx=canvas.getContext('2d');
-let particles=[];
+let stars=[];
 
 function resize(){
-  canvas.width=innerWidth;
-  canvas.height=innerHeight;
-  particles=Array.from({length:100},()=>({
-    x:Math.random()*canvas.width,
-    y:Math.random()*canvas.height,
-    r:Math.random()*1.7,
-    speed:Math.random()*.35,
-    alpha:Math.random()
-  }));
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.scale(devicePixelRatio,devicePixelRatio);
+
+ stars=Array.from({length:110},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*1.5,
+  a:Math.random()
+ }));
 }
 
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
+function draw(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
 
-  particles.forEach(p=>{
-    p.y-=p.speed;
-    if(p.y<0)p.y=canvas.height;
+ stars.forEach(s=>{
+  s.a+=.015;
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(255,220,240,${.3+Math.abs(Math.sin(s.a))*.7})`;
+  ctx.fill();
+ });
 
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(255,210,230,${p.alpha})`;
-    ctx.fill();
-  });
-
-  requestAnimationFrame(animate);
+ requestAnimationFrame(draw);
 }
 
-addEventListener('resize',resize);
 resize();
-animate();
+draw();
+addEventListener('resize',resize);
 </script>
 </body>
 </html>
