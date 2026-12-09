@@ -1,198 +1,347 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>یک راز عاشقانه...</title>
+<title>یه چیزی برای تو...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+body{
+  font-family:'Vazirmatn',sans-serif;
+  background:#080914;
+  color:#fff;
+  min-height:100vh;
+  overflow-x:hidden;
+}
 
-  body {
-    font-family: 'Vazirmatn', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-    color: #fff;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    position: relative;
-  }
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
 
-  /* قلب‌های شناور در پس‌زمینه */
-  .heart-bg {
-    position: absolute;
-    color: rgba(255, 255, 255, 0.1);
-    font-size: 20px;
-    animation: floatUp 10s linear infinite;
-    bottom: -20px;
-    z-index: 0;
-  }
-  @keyframes floatUp {
-    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
-  }
+.container{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
 
-  /* کارت اصلی (افکت شیشه‌ای) */
-  .card {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 24px;
-    padding: 40px 30px;
-    width: 90%;
-    max-width: 450px;
-    text-align: center;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-    z-index: 1;
-    position: relative;
-    
-    /* افکت ورود */
-    opacity: 0;
-    transform: translateY(20px) scale(0.95);
-    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    display: none;
-    pointer-events: none;
-  }
+.screen{
+  width:100%;
+  max-width:480px;
+  text-align:center;
+  animation:appear 1s ease;
+}
 
-  .card.active {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    display: block;
-    pointer-events: auto;
-  }
+.hidden{display:none!important}
 
-  h1 {
-    color: #ff9a9e;
-    margin-bottom: 20px;
-    font-size: 24px;
-  }
+h1{
+  font-size:clamp(25px,7vw,36px);
+  margin-bottom:18px;
+  line-height:1.8;
+}
 
-  p {
-    line-height: 2;
-    font-size: 16px;
-    color: #e0e0e0;
-    margin-bottom: 30px;
-  }
+p{
+  color:#c8c5d5;
+  line-height:2.4;
+  font-size:15px;
+}
 
-  /* دکمه‌های جادویی */
-  .btn {
-    background: linear-gradient(45deg, #ff6a88, #ff99ac);
-    border: none;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 50px;
-    font-size: 17px;
-    font-family: inherit;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 15px rgba(255, 106, 136, 0.4);
-    transition: all 0.3s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
+.glow{
+  color:#ff91bd;
+  text-shadow:0 0 25px #ff4d9d;
+}
 
-  .btn:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 10px 25px rgba(255, 106, 136, 0.6);
-  }
+button{
+  font-family:inherit;
+  border:1px solid #ff83b7;
+  background:linear-gradient(135deg,#ff4f91,#a943a9);
+  color:white;
+  padding:14px 28px;
+  border-radius:50px;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:28px;
+  box-shadow:0 0 30px #ff4f9140;
+  transition:.3s;
+}
 
-  .btn:active {
-    transform: translateY(1px) scale(0.98);
-  }
+button:hover{
+  transform:translateY(-4px) scale(1.04);
+  box-shadow:0 0 35px #ff4f91a0;
+}
 
-  .heart-icon {
-    font-size: 20px;
-    animation: beat 1s infinite;
-  }
+.envelope{
+  width:190px;
+  height:130px;
+  background:#e9a1bd;
+  margin:55px auto 20px;
+  position:relative;
+  border-radius:5px;
+  cursor:pointer;
+  box-shadow:0 0 65px #ff5b9c50;
+  transition:.5s;
+}
 
-  @keyframes beat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
-  }
+.envelope:before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  border-left:95px solid transparent;
+  border-right:95px solid transparent;
+  border-top:80px solid #ffccdc;
+  transform-origin:top;
+  transition:.7s;
+  z-index:3;
+}
+
+.envelope:after{
+  content:"♥";
+  position:absolute;
+  top:48px;left:75px;
+  color:#b52f65;
+  font-size:35px;
+  z-index:4;
+}
+
+.envelope.open:before{
+  transform:rotateX(180deg);
+}
+
+.hint{
+  font-size:12px;
+  color:#a9a3bb;
+  margin-top:18px;
+}
+
+.letter{
+  background:linear-gradient(145deg,#191526,#241a30);
+  border:1px solid #ffffff18;
+  border-radius:25px;
+  padding:30px 24px;
+  box-shadow:0 0 60px #ff4f9118;
+  text-align:right;
+  animation:letterIn 1s ease;
+}
+
+.letter h2{
+  color:#ff9ac1;
+  text-align:center;
+  margin-bottom:24px;
+}
+
+#typed{
+  white-space:pre-line;
+  min-height:230px;
+  font-size:15px;
+  line-height:2.6;
+  color:#e7dfea;
+}
+
+.cursor{
+  display:inline-block;
+  width:2px;
+  height:17px;
+  background:#ff8db9;
+  animation:blink .7s infinite;
+}
+
+.final-heart{
+  font-size:65px;
+  animation:heartbeat 1.3s infinite;
+  margin:20px;
+}
+
+.counter{
+  color:#ff9fc4;
+  font-size:12px;
+  margin-top:25px;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes letterIn{
+  from{opacity:0;transform:translateY(40px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes blink{
+  50%{opacity:0}
+}
+
+@keyframes heartbeat{
+  50%{transform:scale(1.2)}
+}
+
+@media(max-width:400px){
+  .letter{padding:24px 18px}
+}
 </style>
 </head>
+
 <body>
+<canvas id="stars"></canvas>
 
-  <!-- صفحه اول -->
-  <div class="card active" id="screen1">
-    <h1>سلام...</h1>
-    <p>یه راز، یه حرف نگفته، یه دنیا احساس توی این صفحه پنهون شده.<br>آماده‌ای تا بازش کنی؟</p>
-    <button class="btn" onclick="nextScreen('screen2')">
-      <span class="heart-icon">❤️</span> دلم رو باز کن
+<div class="container">
+
+  <section class="screen" id="start">
+    <div style="font-size:45px;margin-bottom:20px">✦</div>
+    <h1>یه چیزی هست که<br><span class="glow">می‌خوام بهت بگم...</span></h1>
+    <p>نه توی چت، نه با یه پیام معمولی.<br>یه چیز کوچیک که فقط برای توئه.</p>
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()"></div>
+    <p class="hint">روی پاکت بزن :)</p>
+  </section>
+
+  <section class="screen hidden" id="letterScreen">
+    <div class="letter">
+      <h2>برای تو، یه نفر خاص ❤️</h2>
+      <p id="typed"></p>
+      <span class="cursor" id="cursor"></span>
+    </div>
+    <button id="nextBtn" class="hidden" onclick="showSurprise()">
+      یه چیز دیگه هم هست...
     </button>
-  </div>
+  </section>
 
-  <!-- صفحه دوم -->
-  <div class="card" id="screen2">
-    <h1>یه سوال...</h1>
-    <p>قبل از اینکه نامه رو بخونی، می‌خوام بدونی که...</p>
-    <button class="btn" onclick="nextScreen('screen3')">
-      <span class="heart-icon">✨</span> برام عزیزی
-    </button>
-  </div>
-
-  <!-- صفحه سوم (نامه اصلی) -->
-  <div class="card" id="screen3">
-    <h1>به عشقِ تو...</h1>
+  <section class="screen hidden" id="surprise">
+    <div class="final-heart">♥</div>
+    <h1>یه اعتراف کوچیک...</h1>
     <p>
-      هر صبح که چشم باز می‌کنم، اولین فکرم تویی.<br>
-      تو مثل نور خورشیدی که از پنجره می‌تابد،<br>
-      زندگی‌ام را روشن کرده‌ای.<br><br>
-      نمی‌دانم با چه زبانی بگویم که<br>
-      چقدر برایم عزیزی...
+      نمی‌دونم قراره چی بشه،
+      نمی‌خوامم چیزی رو الکی قشنگ جلوه بدم.
+      <br><br>
+      فقط می‌دونم آشنایی با تو
+      یکی از اتفاقاییه که واقعاً ازش خوشحالم.
+      <br><br>
+      همین. خواستم بدونی :)
     </p>
-    <button class="btn" onclick="nextScreen('screen4')">
-      <span class="heart-icon">💌</span> ادامه‌ش رو بخون
-    </button>
-  </div>
+    <div class="counter">made with a little bit of courage ✦</div>
+    <button onclick="replay()">از اول ببین</button>
+  </section>
 
-  <!-- صفحه چهارم (پایان) -->
-  <div class="card" id="screen4">
-    <h1>و در پایان...</h1>
-    <p>فقط بدان که قلبی که در سینه دارم،<br>تمامش مال توست. 💕</p>
-    <button class="btn" onclick="location.reload()">
-      <span class="heart-icon">🔄</span> از اول بخون
-    </button>
-  </div>
+</div>
 
 <script>
-  // تولید قلب‌های شناور در پس‌زمینه
-  function createHearts() {
-    const hearts = ['❤️', '💖', '💘', '💕', '💗'];
-    for (let i = 0; i < 15; i++) {
-      const heart = document.createElement('div');
-      heart.classList.add('heart-bg');
-      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
-      heart.style.left = Math.random() * 100 + 'vw';
-      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
-      heart.style.animationDelay = Math.random() * 5 + 's';
-      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
-      document.body.appendChild(heart);
-    }
-  }
-  createHearts();
+const message = `راستش نمی‌دونم چطوری شروع کنم،
+چون نمی‌خوام یه مشت جمله کلیشه‌ای تحویلت بدم.
 
-  // تابع رفتن به صفحه بعدی
-  function nextScreen(screenId) {
-    // مخفی کردن همه کارت‌ها
-    document.querySelectorAll('.card').forEach(card => {
-      card.classList.remove('active');
-    });
-    
-    // نمایش کارت جدید با کمی تاخیر برای افکت
-    setTimeout(() => {
-      document.getElementById(screenId).classList.add('active');
-    }, 100);
-  }
+فقط می‌خوام یه چیزی رو بدونی...
+
+یه سری آدما هستن که حضورشون
+حتی توی معمولی‌ترین روزا هم فرق ایجاد می‌کنه.
+
+و خب، تو برای من از همون آدمایی.
+
+نمی‌خوام وانمود کنم همه‌چی رو می‌دونم
+یا از الان برای آینده داستان بسازم.
+
+فقط دوست دارم بیشتر بشناسمت،
+بیشتر باهات حرف بزنم،
+با هم بخندیم و لحظه‌های خوب بسازیم.
+
+شاید نتونم همیشه بهترین جمله‌ها رو پیدا کنم،
+ولی این یکی رو مطمئنم:
+
+خوشحالم که تو رو شناختم. ❤️`;
+
+let index=0;
+let typing;
+
+function openEnvelope(){
+  document.getElementById('envelope').classList.add('open');
+
+  setTimeout(()=>{
+    document.getElementById('start').classList.add('hidden');
+    document.getElementById('letterScreen').classList.remove('hidden');
+    typeText();
+  },650);
+}
+
+function typeText(){
+  const target=document.getElementById('typed');
+
+  typing=setInterval(()=>{
+    target.textContent+=message[index];
+    index++;
+
+    if(index>=message.length){
+      clearInterval(typing);
+      document.getElementById('cursor').style.display='none';
+      document.getElementById('nextBtn').classList.remove('hidden');
+    }
+  },48);
+}
+
+function showSurprise(){
+  document.getElementById('letterScreen').classList.add('hidden');
+  document.getElementById('surprise').classList.remove('hidden');
+}
+
+function replay(){
+  clearInterval(typing);
+  index=0;
+
+  document.getElementById('typed').textContent='';
+  document.getElementById('cursor').style.display='inline-block';
+  document.getElementById('nextBtn').classList.add('hidden');
+
+  document.getElementById('surprise').classList.add('hidden');
+  document.getElementById('letterScreen').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+
+  document.getElementById('envelope').classList.remove('open');
+}
+
+// ستاره های متحرک
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+let particles=[];
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+  particles=Array.from({length:100},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.7,
+    speed:Math.random()*.35,
+    alpha:Math.random()
+  }));
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p=>{
+    p.y-=p.speed;
+    if(p.y<0)p.y=canvas.height;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,210,230,${p.alpha})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+addEventListener('resize',resize);
+resize();
+animate();
 </script>
 </body>
 </html>
