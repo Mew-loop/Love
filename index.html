@@ -5,17 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Just For You ❤️</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 body{
  background:#080817;
- color:white;
+ color:#fff;
  font-family:Vazirmatn,sans-serif;
  min-height:100vh;
- overflow:hidden;
+ overflow-x:hidden;
 }
 
 canvas{
@@ -24,6 +25,7 @@ canvas{
  width:100%;
  height:100%;
  pointer-events:none;
+ z-index:0;
 }
 
 .container{
@@ -33,115 +35,127 @@ canvas{
  display:flex;
  justify-content:center;
  align-items:center;
- padding:20px;
+ padding:35px 18px;
 }
 
 .screen{
  width:100%;
- max-width:440px;
+ max-width:460px;
  text-align:center;
- animation:fade .9s ease;
+ animation:fade .8s ease;
 }
 
 .hidden{display:none!important}
 
 h1{
  font-size:29px;
- line-height:2;
- font-weight:700;
+ line-height:1.9;
+ font-weight:800;
+ color:#fff;
 }
 
 p{
- color:#c7c3d6;
+ color:#e4dfea;
  line-height:2.5;
- font-size:14px;
+ font-size:15px;
 }
 
 .pink{
- color:#ff91ba;
+ color:#ff9bc4;
  text-shadow:0 0 25px #ff4d9d;
 }
 
 button{
  border:none;
- padding:13px 27px;
+ padding:14px 28px;
  border-radius:40px;
  color:white;
- font:inherit;
+ font:600 15px Vazirmatn,sans-serif;
  background:linear-gradient(120deg,#ff4e91,#9b48bc);
  cursor:pointer;
- margin-top:25px;
  box-shadow:0 0 25px #ff4e9145;
  transition:.3s;
 }
 
 button:hover{
- transform:scale(1.06);
+ transform:translateY(-3px);
  box-shadow:0 0 35px #ff4e91a0;
 }
 
+button:active{transform:scale(.97)}
+
+/* Envelope */
+
 .envelope{
- width:210px;
- height:140px;
+ width:220px;
+ height:145px;
  margin:60px auto 25px;
  position:relative;
  background:#d879a0;
  cursor:pointer;
  border-radius:5px;
  box-shadow:0 0 65px #ff75ac55;
- transition:.5s;
+ perspective:800px;
+}
+
+.envelope-body{
+ position:absolute;
+ inset:0;
+ background:#d879a0;
+ z-index:2;
 }
 
 .envelope:before{
  content:"";
  position:absolute;
  inset:0;
- border-left:105px solid transparent;
- border-right:105px solid transparent;
- border-top:85px solid #ffc0d8;
- transform-origin:top;
- transition:transform .8s;
- z-index:4;
+ background:#f4a8c6;
+ clip-path:polygon(0 100%,50% 40%,100% 100%);
+ z-index:3;
 }
 
-.envelope:after{
- content:"♥";
+.flap{
  position:absolute;
- top:47px;
- left:88px;
- font-size:34px;
- color:#a52d60;
+ inset:0;
+ background:#ffc0d8;
+ clip-path:polygon(0 0,100% 0,50% 57%);
+ transform-origin:top;
+ transition:transform .85s cubic-bezier(.2,.8,.2,1);
  z-index:5;
 }
 
-.envelope.open:before{
+.heart-seal{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:48px;
+ height:48px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:27px;
+ color:white;
+ background:#c83e76;
+ border-radius:50%;
+ box-shadow:0 0 20px #ff4d9d90;
+ z-index:7;
+ transition:.35s;
+}
+
+.envelope.open .flap{
  transform:rotateX(180deg);
 }
 
-.seal{
- position:absolute;
- width:75%;
- height:105px;
- background:#fff0f5;
- top:10px;
- left:12.5%;
- border-radius:5px;
- transition:.7s;
-}
-
-.envelope.open .seal{
- transform:translateY(-100px);
+.envelope.open .heart-seal{
  opacity:0;
+ transform:translate(-50%,-50%) scale(1.7);
 }
 
-.hint{
- font-size:12px;
- opacity:.7;
- margin-top:15px;
-}
+/* Letter */
 
 .letter{
- background:linear-gradient(145deg,#19172b,#25182f);
+ background:linear-gradient(145deg,#19172b,#24182f);
  border:1px solid #ffffff20;
  padding:30px 24px;
  border-radius:22px;
@@ -150,52 +164,86 @@ button:hover{
 }
 
 .letter h2{
- color:#ff9ac0;
+ color:#ffadd0;
  text-align:center;
- margin-bottom:22px;
- font-size:20px;
+ margin-bottom:25px;
+ font-size:21px;
 }
 
 #typed{
- font-size:14px;
+ font-size:15px;
  line-height:2.8;
- color:#eee5f0;
- white-space:pre-line;
- min-height:290px;
+ color:#fff;
+ font-weight:500;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.line{
+ display:block;
+ margin-bottom:13px;
+}
+
+.line.finished{
+ animation:shine .75s ease;
+}
+
+@keyframes shine{
+ 0%{opacity:.6;filter:brightness(1)}
+ 35%{opacity:1;filter:brightness(1.8);transform:translateX(-2px)}
+ 65%{transform:translateX(2px)}
+ 100%{opacity:1;filter:brightness(1);transform:translateX(0)}
 }
 
 .cursor{
  display:inline-block;
  width:2px;
- height:16px;
+ height:19px;
+ margin-right:2px;
+ vertical-align:middle;
  background:#ff8db9;
  animation:blink .7s infinite;
-}
-
-.heart{
- font-size:65px;
- margin:20px;
- animation:beat 1.2s infinite;
- filter:drop-shadow(0 0 20px #ff4d9d);
-}
-
-.footer{
- font-size:11px;
- color:#a49bb5;
- margin-top:25px;
-}
-
-@keyframes fade{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
 }
 
 @keyframes blink{
  50%{opacity:0}
 }
 
+/* Continue button area */
+
+.action-area{
+ min-height:95px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:22px 0;
+}
+
+#next{
+ animation:fade .8s ease, pulse 2s infinite;
+}
+
+@keyframes pulse{
+ 50%{box-shadow:0 0 32px #ff4e91a0}
+}
+
+/* Final */
+
+.heart{
+ font-size:70px;
+ margin:25px;
+ animation:beat 1.2s infinite;
+ filter:drop-shadow(0 0 20px #ff4d9d);
+}
+
 @keyframes beat{
  50%{transform:scale(1.18)}
+}
+
+.footer{
+ font-size:12px;
+ color:#c0adc7;
+ margin-top:30px;
 }
 
 .float{
@@ -214,11 +262,18 @@ button:hover{
  }
 }
 
+@keyframes fade{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
 @media(max-width:400px){
  h1{font-size:25px}
- .letter{padding:23px 17px}
- #typed{font-size:13px}
+ .letter{padding:24px 18px}
+ #typed{font-size:14px;line-height:2.7}
+ .envelope{width:200px;height:135px}
 }
+
 </style>
 </head>
 
@@ -228,47 +283,74 @@ button:hover{
 <div class="container">
 
 <section class="screen" id="start">
- <div style="font-size:40px;color:#ff91ba">✦</div>
- <h1>یه چیزی دارم<br><span class="pink">برای تو...</span></h1>
- <p>یه چیزی که دلم می‌خواست<br>یه جوری قشنگ بهت بگمش.</p>
+ <div style="font-size:42px;color:#ff91ba">✦</div>
+
+ <h1>یه چیزی دارم<br>
+ <span class="pink">برای تو...</span></h1>
+
+ <p>یه چیزی که دلم می‌خواست<br>
+ یه جوری قشنگ بهت بگمش.</p>
 
  <div class="envelope" id="envelope" onclick="openLetter()">
-  <div class="seal"></div>
+  <div class="envelope-body"></div>
+  <div class="flap"></div>
+  <div class="heart-seal">♥</div>
  </div>
 
- <p class="hint">برای باز کردن نامه روی پاکت بزن ❤️</p>
+ <p style="font-size:13px;color:#c5b7ca">
+ روی قلب بزن ❤️
+ </p>
 </section>
 
+
 <section class="screen hidden" id="letterScreen">
+
  <div class="letter">
   <h2>یه نامه فقط برای تو ❤️</h2>
+
   <p id="typed"></p>
   <span class="cursor" id="cursor"></span>
  </div>
- <button id="next" class="hidden" onclick="nextPage()">
-  هنوز یه چیز دیگه مونده...
- </button>
+
+ <div class="action-area">
+  <button id="next" class="hidden" onclick="nextPage()">
+   هنوز یه چیز دیگه مونده... ❤️
+  </button>
+ </div>
+
 </section>
 
+
 <section class="screen hidden" id="finalScreen">
+
  <div class="heart">♥</div>
+
  <h1 class="pink">یه چیز رو یادت نره...</h1>
+
  <p>
-  تو خیلی برام عزیزی.<br>
-  بیشتر از چیزی که فکرش رو بکنی.<br><br>
-  و اگه قرار باشه یه چیزی رو<br>
-  هزار بار بهت بگم، اون اینه که:<br><br>
-  <strong style="color:#ff9ac0;font-size:19px">
-  خیلی خیلی دوستت دارم.
-  </strong>
+ تو خیلی برام عزیزی.<br>
+ بیشتر از چیزی که فکرش رو بکنی.<br><br>
+
+ و اگه قرار باشه یه چیزی رو<br>
+ هزار بار بهت بگم، اون اینه:<br><br>
+
+ <strong style="color:#ffadd0;font-size:21px">
+ خیلی خیلی دوستت دارم.
+ </strong>
  </p>
+
  <div class="footer">just for you. always. ✦</div>
- <button onclick="replay()">دوباره بخون ❤️</button>
+
+ <button onclick="replay()" style="margin-top:30px">
+ دوباره بخون ❤️
+ </button>
+
 </section>
 
 </div>
 
 <script>
+
 const message = `راستش نمی‌دونم چطوری بگم که دقیقاً چقدر دوستت دارم.
 
 فقط می‌خوام بدونی که تو برای من خیلی مهمی. خیلی بیشتر از چیزی که شاید بتونم با حرف نشون بدم.
@@ -284,95 +366,167 @@ const message = `راستش نمی‌دونم چطوری بگم که دقیقا�
 خیلی زیاد. ❤️`;
 
 let index=0;
-let timer;
+let timer=null;
 
 function openLetter(){
- document.getElementById('envelope').classList.add('open');
+
+ const envelope=document.getElementById('envelope');
+ envelope.classList.add('open');
 
  setTimeout(()=>{
   document.getElementById('start').classList.add('hidden');
-  document.getElementById('letterScreen').classList.remove('hidden');
+
+  const screen=document.getElementById('letterScreen');
+  screen.classList.remove('hidden');
+
   typeText();
- },750);
+ },850);
 }
 
 function typeText(){
+
  const target=document.getElementById('typed');
+ const cursor=document.getElementById('cursor');
 
- timer=setInterval(()=>{
-  target.textContent+=message[index];
-  index++;
+ const lines=message.split('\n\n');
 
-  if(index>=message.length){
-   clearInterval(timer);
-   document.getElementById('cursor').style.display='none';
+ let lineIndex=0;
+ let charIndex=0;
+
+ function write(){
+
+  if(lineIndex>=lines.length){
+   cursor.remove();
    document.getElementById('next').classList.remove('hidden');
+   document.getElementById('next').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+   });
+   return;
   }
- },45);
+
+  let currentLine=target.querySelectorAll('.line')[lineIndex];
+
+  if(!currentLine){
+   currentLine=document.createElement('span');
+   currentLine.className='line';
+   target.appendChild(currentLine);
+  }
+
+  if(charIndex<lines[lineIndex].length){
+
+   currentLine.textContent+=lines[lineIndex][charIndex];
+   charIndex++;
+
+   currentLine.appendChild(cursor);
+
+   // نگه داشتن نشانگر کنار آخرین حرف
+   cursor.style.display='inline-block';
+
+   timer=setTimeout(write,45);
+
+  }else{
+
+   currentLine.classList.add('finished');
+
+   charIndex=0;
+   lineIndex++;
+
+   // مکث کوتاه بین پاراگراف ها
+   timer=setTimeout(write,550);
+  }
+ }
+
+ write();
 }
 
 function nextPage(){
+
  document.getElementById('letterScreen').classList.add('hidden');
  document.getElementById('finalScreen').classList.remove('hidden');
 
- for(let i=0;i<20;i++){
+ for(let i=0;i<25;i++){
   setTimeout(createHeart,i*120);
  }
 }
 
 function replay(){
- clearInterval(timer);
+
+ clearTimeout(timer);
  index=0;
 
- document.getElementById('typed').textContent='';
+ document.getElementById('typed').innerHTML='';
  document.getElementById('cursor').style.display='inline-block';
  document.getElementById('next').classList.add('hidden');
 
  document.getElementById('finalScreen').classList.add('hidden');
  document.getElementById('letterScreen').classList.add('hidden');
  document.getElementById('start').classList.remove('hidden');
+
  document.getElementById('envelope').classList.remove('open');
 }
 
 // Floating hearts
+
 function createHeart(){
+
  const h=document.createElement('div');
  h.className='float';
  h.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];
+
  h.style.left=Math.random()*100+'vw';
  h.style.fontSize=(12+Math.random()*22)+'px';
  h.style.animationDuration=(4+Math.random()*5)+'s';
+
  document.body.appendChild(h);
+
  setTimeout(()=>h.remove(),9000);
 }
-setInterval(createHeart,850);
+
+setInterval(createHeart,1100);
+
 
 // Stars
+
 const canvas=document.getElementById('stars');
 const ctx=canvas.getContext('2d');
+
 let stars=[];
 
 function resize(){
- canvas.width=innerWidth*devicePixelRatio;
- canvas.height=innerHeight*devicePixelRatio;
- ctx.scale(devicePixelRatio,devicePixelRatio);
+
+ const dpr=Math.min(devicePixelRatio||1,2);
+
+ canvas.width=innerWidth*dpr;
+ canvas.height=innerHeight*dpr;
+
+ canvas.style.width=innerWidth+'px';
+ canvas.style.height=innerHeight+'px';
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
 
  stars=Array.from({length:110},()=>({
   x:Math.random()*innerWidth,
   y:Math.random()*innerHeight,
   r:Math.random()*1.5,
-  a:Math.random()
+  a:Math.random()*6
  }));
 }
 
 function draw(){
+
  ctx.clearRect(0,0,innerWidth,innerHeight);
 
  stars.forEach(s=>{
+
   s.a+=.015;
+
   ctx.beginPath();
   ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-  ctx.fillStyle=`rgba(255,220,240,${.3+Math.abs(Math.sin(s.a))*.7})`;
+
+  ctx.fillStyle=
+  `rgba(255,220,240,${.3+Math.abs(Math.sin(s.a))*.7})`;
+
   ctx.fill();
  });
 
@@ -381,7 +535,9 @@ function draw(){
 
 resize();
 draw();
+
 addEventListener('resize',resize);
+
 </script>
 </body>
 </html>
