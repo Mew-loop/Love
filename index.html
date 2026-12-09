@@ -2,47 +2,197 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نامه عاشقانه</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یک راز عاشقانه...</title>
 <style>
-  body {
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+
+  * {
+    box-sizing: border-box;
     margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #fff;
     min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-    font-family: Tahoma, sans-serif;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
   }
-  .letter {
-    background: #fffaf5;
-    max-width: 500px;
+
+  /* قلب‌های شناور در پس‌زمینه */
+  .heart-bg {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.1);
+    font-size: 20px;
+    animation: floatUp 10s linear infinite;
+    bottom: -20px;
+    z-index: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* کارت اصلی (افکت شیشه‌ای) */
+  .card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
     padding: 40px 30px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 450px;
     text-align: center;
-    animation: fadeIn 2s ease;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    z-index: 1;
+    position: relative;
+    
+    /* افکت ورود */
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: none;
+    pointer-events: none;
   }
-  h1 { color: #d6336c; }
-  p { line-height: 2; color: #444; font-size: 17px; }
-  .heart { font-size: 30px; animation: beat 1s infinite; display: inline-block; }
-  @keyframes beat { 50% { transform: scale(1.2); } }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } }
+
+  .card.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    display: block;
+    pointer-events: auto;
+  }
+
+  h1 {
+    color: #ff9a9e;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  p {
+    line-height: 2;
+    font-size: 16px;
+    color: #e0e0e0;
+    margin-bottom: 30px;
+  }
+
+  /* دکمه‌های جادویی */
+  .btn {
+    background: linear-gradient(45deg, #ff6a88, #ff99ac);
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 106, 136, 0.4);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 106, 136, 0.6);
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  .heart-icon {
+    font-size: 20px;
+    animation: beat 1s infinite;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
 </style>
 </head>
 <body>
-  <div class="letter">
-    <h1>به عشقِ تو <span class="heart">❤️</span></h1>
+
+  <!-- صفحه اول -->
+  <div class="card active" id="screen1">
+    <h1>سلام...</h1>
+    <p>یه راز، یه حرف نگفته، یه دنیا احساس توی این صفحه پنهون شده.<br>آماده‌ای تا بازش کنی؟</p>
+    <button class="btn" onclick="nextScreen('screen2')">
+      <span class="heart-icon">❤️</span> دلم رو باز کن
+    </button>
+  </div>
+
+  <!-- صفحه دوم -->
+  <div class="card" id="screen2">
+    <h1>یه سوال...</h1>
+    <p>قبل از اینکه نامه رو بخونی، می‌خوام بدونی که...</p>
+    <button class="btn" onclick="nextScreen('screen3')">
+      <span class="heart-icon">✨</span> برام عزیزی
+    </button>
+  </div>
+
+  <!-- صفحه سوم (نامه اصلی) -->
+  <div class="card" id="screen3">
+    <h1>به عشقِ تو...</h1>
     <p>
       هر صبح که چشم باز می‌کنم، اولین فکرم تویی.<br>
-      تو مثل نور خورشیدی که از پنجره میتابه،<br>
-      زندگی‌ام را روشن کردی.<br><br>
-      نمیدونم با چه زبانی بگم که<br>
-      چقدر برام عزیزی...<br>
-      فقط بدون که قلبی که در سینه دارم،<br>
-      تمامش مال توست. 💕
+      تو مثل نور خورشیدی که از پنجره می‌تابد،<br>
+      زندگی‌ام را روشن کرده‌ای.<br><br>
+      نمی‌دانم با چه زبانی بگویم که<br>
+      چقدر برایم عزیزی...
     </p>
-    <p style="color:#d6336c; font-weight:bold;">همیشه عاشقت هستم</p>
+    <button class="btn" onclick="nextScreen('screen4')">
+      <span class="heart-icon">💌</span> ادامه‌ش رو بخون
+    </button>
   </div>
+
+  <!-- صفحه چهارم (پایان) -->
+  <div class="card" id="screen4">
+    <h1>و در پایان...</h1>
+    <p>فقط بدان که قلبی که در سینه دارم،<br>تمامش مال توست. 💕</p>
+    <button class="btn" onclick="location.reload()">
+      <span class="heart-icon">🔄</span> از اول بخون
+    </button>
+  </div>
+
+<script>
+  // تولید قلب‌های شناور در پس‌زمینه
+  function createHearts() {
+    const hearts = ['❤️', '💖', '💘', '💕', '💗'];
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-bg');
+      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      document.body.appendChild(heart);
+    }
+  }
+  createHearts();
+
+  // تابع رفتن به صفحه بعدی
+  function nextScreen(screenId) {
+    // مخفی کردن همه کارت‌ها
+    document.querySelectorAll('.card').forEach(card => {
+      card.classList.remove('active');
+    });
+    
+    // نمایش کارت جدید با کمی تاخیر برای افکت
+    setTimeout(() => {
+      document.getElementById(screenId).classList.add('active');
+    }, 100);
+  }
+</script>
 </body>
 </html>
